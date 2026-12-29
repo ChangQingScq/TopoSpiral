@@ -1,15 +1,17 @@
 close all
 clear
 clc
-global frame;
-
-k_c = 1/3;
+addpath('./');
+%% input
+k_c = 1;
 alpha = 0.001;
 EsMode = [5, 2];%[5, 2]:symmetrized Itakura–Saito-type divergence. shen 2025 topology;  [1, 2]:zou qiang CAD 2014
+itStep = 0.1;
+inner_bound = 4;
+outer_bound = 1;
 
 [v, f, n, objname] = stlRead("Input\headlight.stl");
 v = v(:,[1,3,2]);
-
 [freeboundsList, longestBoundIdx] = getMeshBounds(f, v);
 
 
@@ -19,7 +21,7 @@ v = v(:,[1,3,2]);
 % vFlatten = [real(vCSM)', imag(vCSM)'];
 
 
-[vCSM, info] = harmonicSlitMap(v,f,4,1);
+[vCSM, info] = harmonicSlitMap(v,f,inner_bound, outer_bound);
 vFlatten = [real(vCSM), imag(vCSM)];
 
 
@@ -100,8 +102,6 @@ end
 
 %%
 
-itStep = 0.1;
-
 boundPtIdx = freeBoundary(TR1);
 scalar = abs(vCSM);
 loss = getScalarFieldEnergy(scalar, v, f,  ...
@@ -154,7 +154,6 @@ scalar = abs(vCSM);%scalar = imag(vCSM); %debug
 allE = [];
 lambda = [1 100 0]; % [Ew Ek Ec]
 
-k_c = 1;
 vertexEnergyGradient = zeros(length(vCSM),2);
 adaptionGrad = vertexEnergyGradient;
 
