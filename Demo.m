@@ -1,7 +1,7 @@
 close all
 clear
 clc
-addpath('./');
+addpath(genpath(fileparts(fileparts(mfilename('fullpath')))));
 %% input
 k_c = 1;
 alpha = 0.001;
@@ -9,11 +9,12 @@ EsMode = [5, 2];%[5, 2]:symmetrized Itakura–Saito-type divergence. shen 2025 t
 itStep = 0.1;
 inner_bound = 4;
 outer_bound = 1;
+modelPath = "Input\headlight.stl";
 
-[v, f, n, objname] = stlRead("Input\headlight.stl");
+%%
+[v, f, n, objname] = stlRead(modelPath);
 v = v(:,[1,3,2]);
 [freeboundsList, longestBoundIdx] = getMeshBounds(f, v);
-
 
 % inner_bd_id = 5;
 % [tau] = annularSlitMapping(v, f, inner_bd_id);
@@ -343,7 +344,7 @@ function [loss, gradients] = modelGradients(scalar, ...
 
     %loss = dlarray(loss);          
     % 自动求梯度
-    isgpuarray(loss)
+    %isgpuarray(loss)
     % gradients = dlgradient(loss, net.Learnables);
     % if any(isnan(extractdata(loss)))
     %     disp("Loss is NaN");
